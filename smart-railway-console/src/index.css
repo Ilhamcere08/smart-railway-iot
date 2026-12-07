@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #EDEBE6;
+  --surface: #F7F5F0;
+  --surface-alt: #E4E1DA;
+  --border: #CFCBC2;
+  --ink: #171918;
+  --muted: #5A5E5B;
+  --ok: #2F6B4F;
+  --warn: #B7791F;
+  --alarm: #C0392B;
+}
+
+html.dark {
+  --bg: #111312;
+  --surface: #181B19;
+  --surface-alt: #202422;
+  --border: #2C312E;
+  --ink: #EAECE9;
+  --muted: #939A95;
+  --ok: #2F6B4F;
+  --warn: #B7791F;
+  --alarm: #C0392B;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono,
+  code,
+  pre {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-alarm-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+
+.alarm-gentle-blink {
+  animation: gentle-alarm-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alarm-gentle-blink {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
